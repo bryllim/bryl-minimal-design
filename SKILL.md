@@ -42,3 +42,34 @@ Usage rules:
 - Text selection inverts: ink background, background-colored text.
 
 **Theming mechanics (adapt to the stack):** store colors as semantic tokens (background, ink, gray-50…gray-950) that are swapped wholesale when a `dark` class or attribute is set on the document root, honoring three user choices: light, dark, and system (following the OS preference). If the platform supports storing color tokens as raw RGB channels so alpha can be applied at point of use, do that. Theme changes crossfade over half a second on background, text, and border colors. Persist the choice; default to system.
+
+## Typography
+
+Four fonts, four jobs. All are free and openly licensed:
+
+| Role | Font | Fallbacks | Used for |
+|---|---|---|---|
+| Body/UI | **Geist** | system-ui, sans-serif | paragraphs, navigation, card titles, buttons |
+| Technical | **Geist Mono** | ui-monospace, monospace | labels, timestamps, tags, footer links, nav items |
+| Display | **Geist Pixel** (Square) | Geist Mono, monospace | page titles, section number labels, big stat values |
+| Long-form | **Source Serif 4** | Georgia, serif | article/blog body text only |
+
+Geist and Geist Mono load from Google Fonts; Source Serif 4 too. Geist Pixel is Vercel's pixel variant (available via its GitHub releases / CDN as a woff2). Always load fonts with swap behavior so text renders immediately. If Geist Pixel is unavailable in some environment, fall back to Geist Mono in uppercase — never substitute a decorative font.
+
+The scale is compact — base UI text is 15px, not 16:
+
+- Page title (pixel font): about 3rem, line-height 1, lowercase, usually a single word ("blog", "projects").
+- Article headings (serif or sans, weight 600, letter-spacing −0.02em): h1 ≈ 1.6rem, h2 ≈ 1.3rem, h3 ≈ 1.1rem.
+- Long-form body: 1.0625rem (17px) serif with a roomy 1.75 line-height.
+- UI body: 15px sans; small text 13px.
+- Micro-labels: 9–11px mono, UPPERCASE, letter-spacing about +1px (wide tracking), gray 400/500. This is the aesthetic's signature register — timestamps, tags, section markers, button captions all live here.
+
+Section headers follow a numbered, em-dashed convention set in the display font at small size and gray 400: "01 — blog", "02 — projects". Page titles and most standalone labels are lowercase; only mono micro-labels are uppercase. Links are underlined with the underline drawn at 25% opacity of the text color, offset ~2px below baseline, rising to full opacity on hover. External links get a trailing "↗".
+
+## Layout & spacing
+
+- Content column: narrow — 42rem (672px) max for reading pages; up to 56rem (896px) only when a page genuinely needs multi-column grids.
+- Navigation is a fixed left sidebar, 14rem wide, appearing at ≥1024px viewports; content shifts right to clear it. Below that, a sticky top bar (hairline bottom border, ~90%-opaque background with background blur) with a full-screen overlay menu.
+- Horizontal page padding: 1rem on mobile, 1.5rem on desktop. Card padding: 1.25rem. Vertical rhythm between sections: large — 3.5rem block spacing. Small gaps inside components: 0.75rem; between grid cards: 0.75–1.5rem.
+- Grids are modest: 2 columns on small screens, 3 at ≥1024px. Stat rows divide cells with hairline rules (both axes) instead of gaps — the dividers *are* the design.
+- Sidebar groups separate with 1px gray-200 rules; the active nav item is ink-colored with a small leading arrow, inactive items are gray and darken to ink on hover.
