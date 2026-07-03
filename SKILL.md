@@ -73,3 +73,43 @@ Section headers follow a numbered, em-dashed convention set in the display font 
 - Horizontal page padding: 1rem on mobile, 1.5rem on desktop. Card padding: 1.25rem. Vertical rhythm between sections: large — 3.5rem block spacing. Small gaps inside components: 0.75rem; between grid cards: 0.75–1.5rem.
 - Grids are modest: 2 columns on small screens, 3 at ≥1024px. Stat rows divide cells with hairline rules (both axes) instead of gaps — the dividers *are* the design.
 - Sidebar groups separate with 1px gray-200 rules; the active nav item is ink-colored with a small leading arrow, inactive items are gray and darken to ink on hover.
+
+## Components
+
+Every component follows the same recipe: hairline gray-200 border, generous radius, near-white fill, soft low-alpha shadow, mono micro-label somewhere.
+
+- **Radii:** large cards 16px; medium cards 12px; small elements 8px; inputs/minimal 6px; pills and badges fully rounded. Thumbnails ~10px.
+- **Shadows** are always black at low alpha with large blur and strong negative spread, so they read as soft ground contact, not material elevation. Resting card: roughly "8px down, 22px blur, −14px spread, 25% black". Hover: deepen to roughly "18px down, 36px blur, −20px spread, 40% black" while the card lifts 2px. Modal panels go much deeper (≈"40px down, 90px blur, −20px spread, 35% black"). In dark mode shadows nearly disappear — rely on borders.
+- **Tags/pills:** fully-rounded, hairline gray-300 border, 9px uppercase mono, gray 500, tight padding (~2px vertical, 8px horizontal). The featured/champion variant inverts: ink fill, background-colored text, no border.
+- **Buttons:** understated. Primary action: ink fill, background-colored text, 6–8px radius, 12px text, darkening slightly on hover. Most "buttons" are really mono text links with an arrow glyph that nudges up-and-right on hover.
+- **Cards:** border + radius + white/gray-50 fill + soft shadow, optionally an inset hairline border 5px inside the edge as a framing accent. Images inside zoom to 1.04 scale over half a second on hover.
+- **Inputs:** either invisible (transparent, borderless, mono text, no focus ring beyond caret) inside composed widgets, or minimal: gray-50 fill, gray-200 border, 6px radius, 13px mono text.
+- **Modals:** full-viewport overlay, ink at 30% opacity with a strong background blur; a centered panel (max width ~24rem, 16px radius, 1.75rem padding) that fades and scales from 95% to 100% over 200ms. Escape closes.
+- **Scrollbars:** slim — 6px, transparent track, gray-300 rounded thumb.
+
+## Texture — the halftone motif
+
+The signature flourish: fields of tiny round dots (a print-style halftone), monochrome, used as page backdrops, section accents, and photo treatments.
+
+- Construction: a repeating grid of 1px-radius dots on a ~9px cell (denser variants at 6px and 5px cells). Light theme: near-black dots at 90% alpha. Dark theme: off-white dots at ~42% alpha.
+- Always fade the field out with a soft mask (radial or linear) so it dissolves at the edges rather than ending abruptly — into a corner, under a heading, or along the bottom edge of a photo so the image appears to dissolve into dots.
+- Use it in at most one or two places per page. It is seasoning, not wallpaper.
+
+## Motion
+
+Motion is brief, eased, and one-directional (things settle downward-up, never bounce):
+
+- Micro-interactions (color, opacity, small transforms): 200ms.
+- Card hovers: ~350ms for shadows, ~420ms for transforms, on a strong ease-out curve (fast start, long gentle landing — cubic-bezier(0.16, 1, 0.3, 1) or similar).
+- Page entrance: elements fade up from 12px below over 700ms on that same curve, staggered ~70ms apart down the page (first at 50ms, each subsequent later, capped around 330ms).
+- Status dots pulse by opacity (1 → 0.25 → 1) on a slow 1.8s loop.
+- Theme switching crossfades colors over 500ms; if the platform offers view transitions, a circular reveal expanding from the click point over ~540ms is the ideal.
+- Always disable all of this under a reduced-motion preference — the design must be complete when perfectly still.
+
+## Accessibility & quality bar
+
+Non-negotiables that keep the minimalism honest: semantic landmarks (nav/main/header/article); readable contrast (the ramp guarantees it if you respect the "nothing lighter than gray 400 for text" rule); keyboard escape routes for every overlay; honoring both `prefers-color-scheme` and `prefers-reduced-motion`; and declaring support for both color schemes to the browser so form controls and scrollbars match the theme.
+
+## Applying this to an existing project
+
+When restyling something that already exists: keep its structure and stack, then work in this order — (1) collapse the palette to the monochrome ramp, (2) install the four font roles and re-cast labels into the mono micro-label register, (3) thin every border to a gray-200 hairline and align radii to the 16/12/8/6 ladder, (4) soften shadows to the low-alpha recipe, (5) add dark mode via token re-mapping, (6) add the entrance stagger, (7) finish with one tasteful halftone accent. Stop before it gets busy: if a screen feels empty, that is usually correct.
